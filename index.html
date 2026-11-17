@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>بيانات كاستينغ كوثر المعرفة — الموسم 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f2b48;
+      --primary-light: #1b3d64;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --bg: #edf2f7;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-dark: #94a3b8;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+      padding-bottom: 60px;
+    }
+
+    /* Top Sticky Header */
+    .top-bar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 14px rgba(15, 43, 72, 0.2);
+      border-bottom: 3px solid var(--accent);
+    }
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #f1f5f9;
+      font-weight: 700;
+    }
+    .btn-print {
+      background: #ffffff;
+      color: var(--primary);
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 10px;
+    }
+    @media (min-width: 768px) {
+      .container {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, #0f2b48 0%, #1a365d 100%);
+      color: #ffffff;
+      padding: 18px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 43, 72, 0.15);
+    }
+    .hero-pre {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .hero-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .kpi-val {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .kpi-val.highlight { color: var(--accent); }
+    .kpi-val.warning { color: var(--danger); }
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    /* Category Bar Summary */
+    .analysis-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .section-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .score-bar-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .score-bar-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+    .score-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .score-bar-track {
+      background: #e2e8f0;
+      height: 7px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+    }
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: 'Tajawal', sans-serif;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* View Switcher */
+    .view-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .view-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      color: var(--text-muted);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .view-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .group-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .select-styled {
+      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.82rem;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 800;
+      outline: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .pill {
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* VIEW 1: Cards View (Default on Mobile) */
+    .mobile-cards-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .group-block {
+      background: #ffffff;
+      border: 1.5px solid var(--border-dark);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .group-title-bar {
+      background: #0f2b48;
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      border-bottom: 2px solid var(--accent);
+    }
+    .group-count-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .group-cards-list {
+      padding: 10px;
+      background: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .student-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 12px;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .card-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .card-lineage {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 1px;
+      font-weight: 600;
+    }
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .card-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Scores Drawer - Fully Expanded */
+    .card-scores-drawer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+    .score-pill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 4px;
+      font-size: 0.82rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .score-pill-row:last-child {
+      border-bottom: none;
+    }
+    .score-pill-row span.label {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      background: #fafafa;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    /* VIEW 2: Table View */
+    .table-view-wrap {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 12px;
+      overflow: hidden;
+      display: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    table.data-table th {
+      background: #0f2b48;
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      padding: 9px 11px;
+      border-bottom: 2px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    table.data-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    table.data-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+    .sticky-col {
+      position: sticky;
+      right: 0;
+      background: #ffffff;
+      z-index: 5;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.06);
+    }
+    table.data-table th.sticky-col {
+      background: #0f2b48;
+      z-index: 15;
+    }
+    .group-header-row td {
+      background: #e2e8f0 !important;
+      color: var(--primary);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      border-top: 2px solid #cbd5e1;
+    }
+
+    /* Global Badges */
+    .score-badge {
+      display: inline-block;
+      width: 26px;
+      height: 22px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 5px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+    .score-5 { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .score-4 { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .score-3 { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .score-2 { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .score-1 { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+    .score-0 { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    .phone-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #86efac;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    .phone-cross {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    /* Casting Badges */
+    .c-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .c-badge-1 {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .c-badge-2 {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    /* Print */
+    @media print {
+      .top-bar, .controls-panel, .view-toggle, .btn-print { display: none !important; }
+      body { background: #fff; font-size: 10px; }
+      .container { max-width: 100%; padding: 0; }
+      .table-view-wrap { display: block !important; border: none; }
+      .mobile-cards-wrap { display: none !important; }
+      .sticky-col { position: static !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-title">
+        <span>كوثر المعرفة</span>
+        <span class="brand-badge">الموسم 4</span>
+      </div>
+      <button class="btn-print" onclick="window.print()">
+        <span>🖨️ طباعة</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero-card">
+      <div class="hero-pre">نادي الكوثر — عشيرة آل بالحاج | رمضان 1448 / 2027</div>
+      <h1 class="hero-title">قاعدة بيانات المشاركين في كاستينغ كوثر المعرفة</h1>
+      <p class="hero-desc">
+        سجل مفصل للـ 19 مترشحاً من الطور الثانوي المشاركين في كاستينغ 1 وكاستينغ 2، مع عرض كامل لدرجات المحاور الستة وخيارات التجميع.
+      </p>
+    </section>
+
+    <!-- KPI Grid -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">19</div>
+        <div class="kpi-label">إجمالي المترشحين</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val highlight">84%</div>
+        <div class="kpi-label">نسبة الشعب العلمية</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">3.95<span style="font-size:0.85rem;color:#64748b;">/5</span></div>
+        <div class="kpi-label">أعلى: منطق الغزو والنقد</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val warning">2.21<span style="font-size:0.85rem;color:#64748b;">/5</span></div>
+        <div class="kpi-label">فجوة: الجغرافيا والهوية</div>
+      </div>
+    </section>
+
+    <!-- Full Category Overview (Bars) -->
+    <section class="analysis-card">
+      <h2 class="section-title">
+        <span>📊</span>
+        <span>متوسط أداء واهتمامات المشاركين في المحاور الستة (من 5)</span>
+      </h2>
+      <div class="score-bar-grid">
+
+        <div>
+          <div class="score-bar-head">
+            <span>منطق الغزو والتفكير النقدي</span>
+            <span style="color:#2563eb;">3.95 / 5 (78.9%)</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" style="width: 78.9%; background: #2563eb;"></div>
+          </div>
+        </div>
+    
+        <div>
+          <div class="score-bar-head">
+            <span>تكنولوجيا البرمجة والاختراعات</span>
+            <span style="color:#0891b2;">3.84 / 5 (76.8%)</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" style="width: 76.8%; background: #0891b2;"></div>
+          </div>
+        </div>
+    
+        <div>
+          <div class="score-bar-head">
+            <span>الثقافة العامة الجغرافية والأحداث المعاصرة</span>
+            <span style="color:#059669;">3.63 / 5 (72.6%)</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" style="width: 72.6%; background: #059669;"></div>
+          </div>
+        </div>
+    
+        <div>
+          <div class="score-bar-head">
+            <span>علوم القرآن الكريم والسيرة النبوية</span>
+            <span style="color:#7c3aed;">2.95 / 5 (58.9%)</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" style="width: 58.9%; background: #7c3aed;"></div>
+          </div>
+        </div>
+    
+        <div>
+          <div class="score-bar-head">
+            <span>التاريخ الإسلامي والمذهب الإباضي</span>
+            <span style="color:#d97706;">2.79 / 5 (55.8%)</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" style="width: 55.8%; background: #d97706;"></div>
+          </div>
+        </div>
+    
+        <div>
+          <div class="score-bar-head">
+            <span>الجغرافيا الجزائرية والهوية المزابية</span>
+            <span style="color:#dc2626;">2.21 / 5 (44.2%)</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" style="width: 44.2%; background: #dc2626;"></div>
+          </div>
+        </div>
+    
+      </div>
+    </section>
+
+    <!-- Controls Panel -->
+    <section class="controls-panel">
+      <!-- Search Input -->
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث بالاسم، الثانوية، الشعبة، أو المواد..." oninput="renderApp()">
+      
+      <!-- View Mode & Grouping -->
+      <div class="controls-row">
+        <!-- Mode Switcher -->
+        <div class="view-toggle">
+          <button class="view-btn active" id="btnCardsView" onclick="setViewMode('cards')">
+            <span>📱 بطاقات الجوال</span>
+          </button>
+          <button class="view-btn" id="btnTableView" onclick="setViewMode('table')">
+            <span>📊 جدول كامل</span>
+          </button>
+        </div>
+
+        <!-- Group Selector -->
+        <div class="group-select-wrap">
+          <label for="groupBySelect">📁 تجميع:</label>
+          <select id="groupBySelect" class="select-styled" onchange="renderApp()">
+            <option value="school" selected>المؤسسة الثانوية</option>
+            <option value="year">المستوى الدراسي</option>
+            <option value="casting">الكاستينغ (1 أو 2)</option>
+            <option value="none">بدون تجميع</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Filter Pills -->
+      <div class="controls-row">
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all" onclick="setFilter('all', this)">الكل (19)</button>
+          <button class="pill" data-filter="c1" onclick="setFilter('c1', this)">كاستينغ 1 (12)</button>
+          <button class="pill" data-filter="c2" onclick="setFilter('c2', this)">كاستينغ 2 (7)</button>
+          <button class="pill" data-filter="no-phone" onclick="setFilter('no-phone', this)">بدون هاتف (3)</button>
+          <button class="pill" data-filter="has-phone" onclick="setFilter('has-phone', this)">متوفر هاتف (16)</button>
+          <button class="pill" data-filter="bac" onclick="setFilter('bac', this)">ثالثة ثانوي (6)</button>
+        </div>
+        <span id="counterBadge" style="font-size:0.75rem; color:#64748b; font-weight:800;">عرض 19 من 19</span>
+      </div>
+    </section>
+
+    <!-- CONTAINER 1: Mobile Cards View (Default) -->
+    <section class="mobile-cards-wrap" id="mobileCardsWrap" style="display: flex;">
+      <!-- Injected via JavaScript -->
+    </section>
+
+    <!-- CONTAINER 2: Table View -->
+    <section class="table-view-wrap" id="tableViewWrap" style="display: none;">
+      <div class="table-scroll">
+        <table class="data-table" id="participantsTable">
+          <thead>
+            <tr>
+              <th style="width:30px; text-align:center;">#</th>
+              <th class="sticky-col" style="min-width:160px;">الاسم الكامل والنسب</th>
+              <th style="min-width:130px;">المؤسسة التعليمية</th>
+              <th style="min-width:85px;">المستوى</th>
+              <th style="min-width:100px;">الشعبة</th>
+              <th style="min-width:130px;">المواد المفضلة</th>
+              <th style="text-align:center; min-width:55px;">الهاتف</th>
+              <th style="text-align:center; min-width:75px;">الكاستينغ</th>
+              <th style="text-align:center; min-width:75px;" title="الجغرافيا الجزائرية والهوية المزابية">الهوية</th>
+              <th style="text-align:center; min-width:75px;" title="علوم القرآن الكريم والسيرة النبوية">القرآن</th>
+              <th style="text-align:center; min-width:75px;" title="التاريخ الإسلامي والمذهب الإباضي">التاريخ</th>
+              <th style="text-align:center; min-width:75px;" title="تكنولوجيا البرمجة والاختراعات">التقنية</th>
+              <th style="text-align:center; min-width:75px;" title="الثقافة العامة الجغرافية والأحداث المعاصرة">الثقافة</th>
+              <th style="text-align:center; min-width:75px;" title="منطق الغزو والتفكير النقدي">المنطق</th>
+              <th style="text-align:center; min-width:65px; background:#1b3d64;">المعدل</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Injected via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const rawData = [{"id": 1, "name": "عبد الحكيم دبري", "first_name": "عبد الحكيم", "last_name": "دبري", "lineage": "", "school": "ثانوية محمد الأخضر الفيلالي", "school_raw": "محمد الأخضر الفيلالي", "year": "أولى ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "جذع مشترك علوم", "favorites": "الفيزياء، العلوم، الإعلام الآلي", "has_phone": true, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 3.0, "quran": 2.0, "history": 3.0, "tech": 5.0, "culture": 4.0, "logic": 4.0}, "avg_score": 3.5}, {"id": 2, "name": "إبراهيم الخليل الحاج سعيد", "first_name": "إبراهيم الخليل", "last_name": "الحاج سعيد", "lineage": "", "school": "معهد الإصلاح", "school_raw": "معهد الإصلاح", "year": "ثالثة ثانوي", "stream": "تسيير واقتصاد", "stream_raw": "تسيير واقتصاد", "favorites": "التاريخ والجغرافيا، الاقتصاد، الإنجليزية", "has_phone": true, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 2.0, "quran": 1.0, "history": 2.0, "tech": 1.0, "culture": 5.0, "logic": 2.0}, "avg_score": 2.17}, {"id": 3, "name": "عاصم حواش", "first_name": "عاصم", "last_name": "حواش", "lineage": "", "school": "معهد الشيخ عمي سعيد", "school_raw": "معهد الشيخ عمي سعيد", "year": "ثانية ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم تجريبية", "favorites": "اللغة الإنجليزية، التاريخ، الرياضيات", "has_phone": false, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 1.0, "quran": 3.0, "history": 4.0, "tech": 2.0, "culture": 4.0, "logic": 4.0}, "avg_score": 3.0}, {"id": 4, "name": "محمد أطفيش العلواني", "first_name": "محمد أطفيش", "last_name": "العلواني", "lineage": "بن مصطفى", "school": "معهد الشيخ عمي سعيد", "school_raw": "معهد الشيخ عمي سعيد", "year": "أولى ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم وتكنولوجيا", "favorites": "التكنولوجيا، مواد الشريعة، علوم الطبيعة", "has_phone": true, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 5.0, "quran": 3.0, "history": 4.0, "tech": 4.0, "culture": 5.0, "logic": 4.0}, "avg_score": 4.17}, {"id": 5, "name": "طارق بن زكري", "first_name": "طارق", "last_name": "بن زكري", "lineage": "بن عبد الوهاب", "school": "ثانوية الريادة الخاصة", "school_raw": "ثانوية الريادة الخاصة", "year": "ثالثة ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم تجريبية", "favorites": "الرياضيات، فيزياء، إنجليزية", "has_phone": true, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 2.0, "quran": 2.0, "history": 1.0, "tech": 5.0, "culture": 4.0, "logic": 4.0}, "avg_score": 3.0}, {"id": 6, "name": "ياسين بجلمان", "first_name": "ياسين", "last_name": "بجلمان", "lineage": "بن عبد الرحمن بن سعيد", "school": "ثانوية الريادة الخاصة", "school_raw": "ثانوية الريادة الخاصة", "year": "ثالثة ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم تجريبية", "favorites": "رياضيات، فيزياء، فلسفة", "has_phone": true, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 1.0, "quran": 5.0, "history": 5.0, "tech": 5.0, "culture": 3.0, "logic": 5.0}, "avg_score": 4.0}, {"id": 7, "name": "ناصر رداح", "first_name": "ناصر", "last_name": "رداح", "lineage": "بن عمر", "school": "ثانوية متقن رمضان حمود", "school_raw": "ثانوية متقن رمضان حمود", "year": "أولى ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "جذع علوم تكنولوجيا", "favorites": "الرياضيات", "has_phone": true, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 1.0, "quran": 1.0, "history": 1.0, "tech": 5.0, "culture": 5.0, "logic": 5.0}, "avg_score": 3.0}, {"id": 8, "name": "عبد الحميد سيوسيو", "first_name": "عبد الحميد", "last_name": "سيوسيو", "lineage": "بن يحيى", "school": "معهد الشيخ عمي سعيد", "school_raw": "معهد الشيخ عمي سعيد", "year": "ثالثة ثانوي", "stream": "آداب وفلسفة", "stream_raw": "آداب وفلسفة", "favorites": "اللغة العربية، الفلسفة، الإنجليزية، علوم إسلامية، تاريخ وجغرافيا", "has_phone": true, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 3.0, "quran": 3.0, "history": 2.0, "tech": 3.0, "culture": 2.0, "logic": 4.0}, "avg_score": 2.83}, {"id": 9, "name": "محمد الأمين عوف", "first_name": "محمد الأمين", "last_name": "عوف", "lineage": "", "school": "ثانوية متقن رمضان حمود", "school_raw": "ثانوية متقن رمضان حمود", "year": "ثانية ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم تجريبية", "favorites": "اللغة العربية، اجتماعيات، علوم الطبيعة والحياة", "has_phone": false, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 2.0, "quran": 3.0, "history": 4.0, "tech": 4.0, "culture": 5.0, "logic": 5.0}, "avg_score": 3.83}, {"id": 10, "name": "أنس قاوه", "first_name": "أنس", "last_name": "قاوه", "lineage": "بن قاسم", "school": "ثانوية الريادة الخاصة", "school_raw": "ثانوية الريادة الخاصة", "year": "ثانية ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم تجريبية", "favorites": "الإنجليزية، فيزياء، رياضيات، رياضة", "has_phone": true, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 2.0, "quran": 3.0, "history": 3.0, "tech": 4.0, "culture": 4.0, "logic": 4.0}, "avg_score": 3.33}, {"id": 11, "name": "عبد الحميد مصباح", "first_name": "عبد الحميد", "last_name": "مصباح", "lineage": "بن عيسى", "school": "معهد الإصلاح", "school_raw": "معهد الإصلاح", "year": "ثانية ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم تجريبية", "favorites": "التاريخ والجغرافيا، العلوم الإسلامية، الفيزياء", "has_phone": true, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 2.0, "quran": 4.0, "history": 5.0, "tech": 1.0, "culture": 3.0, "logic": 2.0}, "avg_score": 2.83}, {"id": 12, "name": "عبد الرؤوف عاشور", "first_name": "عبد الرؤوف", "last_name": "عاشور", "lineage": "بن عبد الحق", "school": "ثانوية الريادة الخاصة", "school_raw": "ثانوية الريادة الخاصة", "year": "أولى ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "جذع مشترك علوم تجريبية", "favorites": "فيزياء، تكنولوجيا، إعلام آلي، إنجليزية، فرنسية", "has_phone": false, "casting_num": "1", "casting_label": "كاستينغ 1", "casting_code": "c1", "scores": {"heritage": 3.0, "quran": 3.0, "history": 3.0, "tech": 5.0, "culture": 4.0, "logic": 4.0}, "avg_score": 3.67}, {"id": 13, "name": "محمد الأمين قصبي", "first_name": "محمد الأمين", "last_name": "قصبي", "lineage": "بن محفوظ", "school": "ثانوية الريادة الخاصة", "school_raw": "ثانوية الريادة الخاصة", "year": "ثانية ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم تجريبية", "favorites": "الرياضيات، علوم فيزيائية، الفرنسية", "has_phone": true, "casting_num": "2", "casting_label": "كاستينغ 2", "casting_code": "c2", "scores": {"heritage": 3.0, "quran": 3.0, "history": 3.0, "tech": 4.0, "culture": 4.0, "logic": 4.0}, "avg_score": 3.5}, {"id": 14, "name": "عمران بازين", "first_name": "عمران", "last_name": "بازين", "lineage": "", "school": "ثانوية متقن رمضان حمود", "school_raw": "ثانوية متقن رمضان حمود", "year": "أولى ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم تجريبية", "favorites": "اللغة العربية", "has_phone": true, "casting_num": "2", "casting_label": "كاستينغ 2", "casting_code": "c2", "scores": {"heritage": 0.0, "quran": 5.0, "history": 0.0, "tech": 5.0, "culture": 0.0, "logic": 5.0}, "avg_score": 2.5}, {"id": 15, "name": "حمد ياسين بوصوفه", "first_name": "حمد ياسين", "last_name": "بوصوفه", "lineage": "بن إدريس", "school": "ثانوية متقن رمضان حمود", "school_raw": "ثانوية متقن رمضان حمود", "year": "أولى ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم جذع مشترك", "favorites": "الرياضيات، اللغة الإنجليزية", "has_phone": true, "casting_num": "2", "casting_label": "كاستينغ 2", "casting_code": "c2", "scores": {"heritage": 3.0, "quran": 3.0, "history": 2.0, "tech": 5.0, "culture": 2.0, "logic": 3.0}, "avg_score": 3.0}, {"id": 16, "name": "بوزيد شريط", "first_name": "بوزيد", "last_name": "شريط", "lineage": "", "school": "ثانوية متقن رمضان حمود", "school_raw": "ثانوية متقن رمضان حمود", "year": "ثالثة ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "علوم تجريبية", "favorites": "الفلسفة والعلوم الإسلامية", "has_phone": true, "casting_num": "2", "casting_label": "كاستينغ 2", "casting_code": "c2", "scores": {"heritage": 2.0, "quran": 2.0, "history": 2.0, "tech": 3.0, "culture": 5.0, "logic": 4.0}, "avg_score": 3.0}, {"id": 17, "name": "حمودة عمي سعيد", "first_name": "حمودة", "last_name": "عمي سعيد", "lineage": "", "school": "معهد الشيخ عمي سعيد", "school_raw": "ثانوية معهد الشيخ عمي سعيد", "year": "ثالثة ثانوي", "stream": "آداب وفلسفة", "stream_raw": "آداب وفلسفة", "favorites": "التاريخ والجغرافيا، الفلسفة، اللغة العربية، اللغات الأجنبية", "has_phone": true, "casting_num": "2", "casting_label": "كاستينغ 2", "casting_code": "c2", "scores": {"heritage": 2.0, "quran": 5.0, "history": 3.0, "tech": 5.0, "culture": 1.0, "logic": 4.0}, "avg_score": 3.33}, {"id": 18, "name": "عبد الحميد فخار", "first_name": "عبد الحميد", "last_name": "فخار", "lineage": "بن سليمان بن مسعود", "school": "معهد الإصلاح", "school_raw": "معهد الإصلاح", "year": "أولى ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "جذع مشترك علوم", "favorites": "الفيزياء، العلوم الطبيعية، الرياضيات، التاريخ", "has_phone": true, "casting_num": "2", "casting_label": "كاستينغ 2", "casting_code": "c2", "scores": {"heritage": 3.0, "quran": 2.0, "history": 3.0, "tech": 4.0, "culture": 4.0, "logic": 5.0}, "avg_score": 3.5}, {"id": 19, "name": "أنس قصبي", "first_name": "أنس", "last_name": "قصبي", "lineage": "بن قاسم", "school": "ثانوية الريادة الخاصة", "school_raw": "ثانوية الريادة الخاصة", "year": "أولى ثانوي", "stream": "علوم وتكنولوجيا", "stream_raw": "جذع مشترك علوم", "favorites": "الفيزياء", "has_phone": true, "casting_num": "2", "casting_label": "كاستينغ 2", "casting_code": "c2", "scores": {"heritage": 2.0, "quran": 3.0, "history": 3.0, "tech": 3.0, "culture": 5.0, "logic": 3.0}, "avg_score": 3.17}];
+    const catDefs = [["logic", "منطق الغزو والتفكير النقدي", "#2563eb", "المنطق"], ["tech", "تكنولوجيا البرمجة والاختراعات", "#0891b2", "التكنولوجيا"], ["culture", "الثقافة العامة الجغرافية والأحداث المعاصرة", "#059669", "الثقافة العامة"], ["quran", "علوم القرآن الكريم والسيرة النبوية", "#7c3aed", "القرآن والسيرة"], ["history", "التاريخ الإسلامي والمذهب الإباضي", "#d97706", "التاريخ والمذهب"], ["heritage", "الجغرافيا الجزائرية والهوية المزابية", "#dc2626", "الهوية والتراث"]];
+    let currentFilter = 'all';
+
+    // Strictly detect mobile and ensure cards view is the default on all phone screens
+    const isMobile = window.innerWidth < 850 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    let currentViewMode = isMobile ? 'cards' : 'table';
+
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      document.getElementById('btnCardsView').classList.toggle('active', mode === 'cards');
+      document.getElementById('btnTableView').classList.toggle('active', mode === 'table');
+      document.getElementById('mobileCardsWrap').style.display = (mode === 'cards') ? 'flex' : 'none';
+      document.getElementById('tableViewWrap').style.display = (mode === 'table') ? 'block' : 'none';
+    }
+
+    function setFilter(filterType, element) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      element.classList.add('active');
+      currentFilter = filterType;
+      renderApp();
+    }
+
+    function getScoreBadge(val) {
+      const v = Math.round(val);
+      const cls = `score-${v}`;
+      return `<span class="score-badge ${cls}">${val}</span>`;
+    }
+
+    function getFilteredData() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      return rawData.filter(p => {
+        const matchesQuery = !query || 
+          p.name.toLowerCase().includes(query) ||
+          p.school.toLowerCase().includes(query) ||
+          p.year.toLowerCase().includes(query) ||
+          p.stream.toLowerCase().includes(query) ||
+          p.favorites.toLowerCase().includes(query);
+
+        let matchesFilter = true;
+        if (currentFilter === 'c1') matchesFilter = (p.casting_code === 'c1');
+        else if (currentFilter === 'c2') matchesFilter = (p.casting_code === 'c2');
+        else if (currentFilter === 'no-phone') matchesFilter = !p.has_phone;
+        else if (currentFilter === 'has-phone') matchesFilter = p.has_phone;
+        else if (currentFilter === 'bac') matchesFilter = p.year.includes('ثالثة');
+
+        return matchesQuery && matchesFilter;
+      });
+    }
+
+    function groupData(items, groupBy) {
+      if (groupBy === 'none') return { "جميع المشاركين": items };
+      const groups = {};
+      items.forEach(p => {
+        let key = '';
+        if (groupBy === 'school') key = p.school;
+        else if (groupBy === 'year') key = p.year;
+        else if (groupBy === 'casting') key = `كاستينغ ${p.casting_num}`;
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(p);
+      });
+      return groups;
+    }
+
+    function renderApp() {
+      const filtered = getFilteredData();
+      const groupBy = document.getElementById('groupBySelect').value;
+      const grouped = groupData(filtered, groupBy);
+
+      document.getElementById('counterBadge').textContent = `عرض ${filtered.length} من ${rawData.length}`;
+
+      // 1. Render Cards View
+      let cardsHtml = '';
+      if (filtered.length === 0) {
+        cardsHtml = `<div style="text-align:center; padding:30px; background:#fff; border-radius:10px; color:#64748b;">لا توجد نتائج مطابقة للبحث.</div>`;
+      } else {
+        for (const [groupName, groupItems] of Object.entries(grouped)) {
+          cardsHtml += `
+            <div class="group-block">
+              <div class="group-title-bar">
+                <span>📁 ${groupName}</span>
+                <span class="group-count-badge">${groupItems.length} مشاركاً</span>
+              </div>
+              <div class="group-cards-list">
+          `;
+
+          groupItems.forEach((p) => {
+            const phoneIcon = p.has_phone 
+              ? `<span class="phone-check" title="الهاتف متوفر">✓</span>` 
+              : `<span class="phone-cross" title="الهاتف ناقص">✗</span>`;
+            
+            const castingBadge = `<span class="c-badge c-badge-${p.casting_num}">كاستينغ ${p.casting_num}</span>`;
+            const lineageText = p.lineage ? `<div class="card-lineage">${p.lineage}</div>` : '';
+
+            // 6 Scores rows (open by default)
+            let scoreRowsHtml = '';
+            catDefs.forEach(([k, fullLabel]) => {
+              const sc = p.scores[k];
+              scoreRowsHtml += `
+                <div class="score-pill-row">
+                  <span class="label">${fullLabel}</span>
+                  ${getScoreBadge(sc)}
+                </div>
+              `;
+            });
+
+            cardsHtml += `
+              <div class="student-card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-name">${p.name}</div>
+                    ${lineageText}
+                  </div>
+                  <div class="card-badges">
+                    ${castingBadge}
+                    ${phoneIcon}
+                  </div>
+                </div>
+
+                <div class="card-meta">
+                  <div class="card-meta-line"><span>🏫</span> <strong>${p.school}</strong></div>
+                  <div class="card-meta-line"><span>🎓</span> <span>${p.year} — ${p.stream}</span></div>
+                  <div class="card-meta-line" style="color:#64748b; font-size:0.75rem;"><span>⭐</span> <span>المواد المفضلة: ${p.favorites}</span></div>
+                </div>
+
+                <div class="card-scores-drawer">
+                  <div style="font-size:0.75rem; font-weight:800; color:var(--primary); margin-bottom:6px;">درجات المحاور الستة:</div>
+                  ${scoreRowsHtml}
+                </div>
+
+                <div class="card-footer">
+                  <span style="font-weight:700; color:#475569; font-size:0.8rem;">المعدل العام للمشارك:</span>
+                  <span style="font-family:'Cairo', sans-serif; font-weight:900; color:var(--primary); font-size:1.05rem;">${p.avg_score} / 5</span>
+                </div>
+              </div>
+            `;
+          });
+
+          cardsHtml += `
+              </div>
+            </div>
+          `;
+        }
+      }
+      document.getElementById('mobileCardsWrap').innerHTML = cardsHtml;
+
+      // 2. Render Table View
+      const tbody = document.getElementById('tableBody');
+      let tableHtml = '';
+      if (filtered.length === 0) {
+        tableHtml = `<tr><td colspan="15" style="text-align:center; padding:30px; color:#64748b;">لا توجد نتائج مطابقة للبحث.</td></tr>`;
+      } else {
+        let globalIndex = 1;
+        for (const [groupName, groupItems] of Object.entries(grouped)) {
+          if (groupBy !== 'none') {
+            tableHtml += `
+              <tr class="group-header-row">
+                <td colspan="15">
+                  📁 ${groupName} 
+                  <span style="font-size:0.75rem; font-weight:normal; margin-right:6px; color:#475569;">(${groupItems.length} مشاركاً)</span>
+                </td>
+              </tr>
+            `;
+          }
+          groupItems.forEach(p => {
+            const phoneIcon = p.has_phone 
+              ? `<span class="phone-check">✓</span>` 
+              : `<span class="phone-cross">✗</span>`;
+            const castingBadge = `<span class="c-badge c-badge-${p.casting_num}">${p.casting_num}</span>`;
+            const lineageText = p.lineage ? `<div style="font-size:0.72rem; color:#64748b;">${p.lineage}</div>` : '';
+
+            tableHtml += `
+              <tr>
+                <td style="text-align:center; font-weight:700; color:#94a3b8;">${globalIndex++}</td>
+                <td class="sticky-col">
+                  <strong style="color:var(--primary); font-family:'Cairo', sans-serif;">${p.name}</strong>
+                  ${lineageText}
+                </td>
+                <td>${p.school}</td>
+                <td><span style="font-weight:700;">${p.year}</span></td>
+                <td style="color:#475569;">${p.stream}</td>
+                <td style="font-size:0.75rem; color:#64748b; max-width:140px; overflow:hidden; text-overflow:ellipsis;" title="${p.favorites}">${p.favorites}</td>
+                <td style="text-align:center;">${phoneIcon}</td>
+                <td style="text-align:center;">${castingBadge}</td>
+                <td style="text-align:center;">${getScoreBadge(p.scores.heritage)}</td>
+                <td style="text-align:center;">${getScoreBadge(p.scores.quran)}</td>
+                <td style="text-align:center;">${getScoreBadge(p.scores.history)}</td>
+                <td style="text-align:center;">${getScoreBadge(p.scores.tech)}</td>
+                <td style="text-align:center;">${getScoreBadge(p.scores.culture)}</td>
+                <td style="text-align:center;">${getScoreBadge(p.scores.logic)}</td>
+                <td style="text-align:center; font-weight:900; background:#f1f5f9; color:var(--primary);">${p.avg_score}</td>
+              </tr>
+            `;
+          });
+        }
+      }
+      tbody.innerHTML = tableHtml;
+    }
+
+    // Initial setup
+    setViewMode(currentViewMode);
+    renderApp();
+  </script>
+</body>
+</html>
