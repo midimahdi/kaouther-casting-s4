@@ -89,41 +89,6 @@
     .btn-gold { background: var(--accent); color: #1c0d10; }
     .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
 
-    /* Sticky Quick Nav */
-    .quick-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      justify-content: center;
-      scrollbar-width: none;
-    }
-    .quick-nav::-webkit-scrollbar { display: none; }
-    .quick-nav a {
-      white-space: nowrap;
-      text-decoration: none;
-      font-family: 'Cairo', sans-serif;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--primary);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 5px 13px;
-      border-radius: 999px;
-      transition: all 0.15s ease;
-    }
-    .quick-nav a:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
     /* Main Container */
     .container {
       max-width: 960px;
@@ -237,18 +202,31 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 9px 12px;
       font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     .pair-label {
       font-family: 'Cairo', sans-serif;
       font-size: 11px;
       font-weight: 800;
-      color: var(--muted);
-      display: block;
+      color: var(--accent);
       margin-bottom: 2px;
+    }
+    .pair-member {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.4;
+    }
+    .pair-member::before {
+      content: '•';
+      color: var(--primary);
+      font-weight: 900;
     }
     .vs-divider {
       text-align: center;
@@ -375,20 +353,9 @@
     <h1>ملخص الاجتماع الثالث :: كوثر المعرفة 4 ::</h1>
     <p>الجمعة 27 نوفمبر 2026 • توزيع الحلقات المستقلة، مقترحات الفقرات والتحديات، وخطة اليوم التكويني (11 ديسمبر)</p>
     <div class="hero-actions">
-      <a class="btn btn-gold" href="https://docs.google.com/spreadsheets/d/10NvACEITAHWWrYs7BtU4I_Ah2CNW309bGFX5BXX_WhI/edit?pli=1&gid=930476087#gid=930476087" target="_blank">📊 جدول بيانات المشاركين (Google Sheets)</a>
-      <a class="btn btn-outline" href="https://midimahdi.github.io/kaouther-casting-s4/" target="_blank">📋 تقرير الكاستينغ</a>
+      <a class="btn btn-gold" href="https://midimahdi.github.io/kaouther-casting-s4/" target="_blank">📋 تقرير الكاستينغ</a>
     </div>
   </header>
-
-  <!-- STICKY NAV -->
-  <nav class="quick-nav">
-    <a href="#attendance">الحضور</a>
-    <a href="#episodes">الحلقات الـ 5 (2v2)</a>
-    <a href="#segments">الفقرات والتحديات</a>
-    <a href="#breaks">الفواصل والهوية</a>
-    <a href="#training">اليوم التكويني (11 ديسمبر)</a>
-    <a href="#prizes">الجوائز</a>
-  </nav>
 
   <main class="container">
 
@@ -405,7 +372,7 @@
         <span class="chip">محمد أمير باجلمان</span>
         <span class="chip">كمال عبد النور</span>
         <span class="chip">جابر بازين</span>
-        <span class="chip">جبير قمقمار</span>
+        <span class="chip">جبير قومغار</span>
       </div>
       <p style="font-size: 14px; color: var(--muted);">استُهل اللقاء بعرض أهم النقاط المطلوب معالجتها من خلال المحتوى والتواريخ الحاسمة للموسم الرابع.</p>
     </section>
@@ -424,9 +391,17 @@
             <span class="ep-num">الحلقة الأولى</span>
             <span class="ep-topic">علوم القرآن</span>
           </div>
-          <div class="pair-box"><span class="pair-label">الثنائي أ</span>ياسين بن عبد الرحمن باجلمان • عبد الحميد بن عيسى مصباح</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي أ</span>
+            <div class="pair-member">ياسين بن عبد الرحمن باجلمان</div>
+            <div class="pair-member">عبد الحميد بن عيسى مصباح</div>
+          </div>
           <div class="vs-divider">VS</div>
-          <div class="pair-box"><span class="pair-label">الثنائي ب</span>عاصم حواش • محمد أطفيش العلواني</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي ب</span>
+            <div class="pair-member">عاصم حواش</div>
+            <div class="pair-member">محمد أطفيش العلواني</div>
+          </div>
         </div>
 
         <!-- Ep 2 -->
@@ -435,9 +410,17 @@
             <span class="ep-num">الحلقة الثانية</span>
             <span class="ep-topic">علوم القرآن</span>
           </div>
-          <div class="pair-box"><span class="pair-label">الثنائي أ</span>حمودة عمي سعيد • طارق بن عبد الوهاب بن زكري</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي أ</span>
+            <div class="pair-member">حمودة عمي سعيد</div>
+            <div class="pair-member">طارق بن عبد الوهاب بن زكري</div>
+          </div>
           <div class="vs-divider">VS</div>
-          <div class="pair-box"><span class="pair-label">الثنائي ب</span>عبد الحميد بن يحيى سيوسيو • إبراهيم الخليل الحاج سعيد</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي ب</span>
+            <div class="pair-member">عبد الحميد بن يحيى سيوسيو</div>
+            <div class="pair-member">إبراهيم الخليل الحاج سعيد</div>
+          </div>
         </div>
 
         <!-- Ep 3 -->
@@ -446,9 +429,17 @@
             <span class="ep-num">الحلقة الثالثة</span>
             <span class="ep-topic tech">تكنولوجيا وبرمجيات</span>
           </div>
-          <div class="pair-box"><span class="pair-label">الثنائي أ</span>عبد الرؤوف بن عبد الحق عاشور • الناصر رداح</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي أ</span>
+            <div class="pair-member">عبد الرؤوف بن عبد الحق عاشور</div>
+            <div class="pair-member">الناصر رداح</div>
+          </div>
           <div class="vs-divider">VS</div>
-          <div class="pair-box"><span class="pair-label">الثنائي ب</span>حمد ياسين بوصوفة • عبد الحميد بن سليمان فخار</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي ب</span>
+            <div class="pair-member">حمد ياسين بوصوفة</div>
+            <div class="pair-member">عبد الحميد بن سليمان فخار</div>
+          </div>
         </div>
 
         <!-- Ep 4 -->
@@ -457,9 +448,17 @@
             <span class="ep-num">الحلقة الرابعة</span>
             <span class="ep-topic culture">ثقافة عامة</span>
           </div>
-          <div class="pair-box"><span class="pair-label">الثنائي أ</span>محمد قصبي • أنس قصبي</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي أ</span>
+            <div class="pair-member">محمد قصبي</div>
+            <div class="pair-member">أنس قصبي</div>
+          </div>
           <div class="vs-divider">VS</div>
-          <div class="pair-box"><span class="pair-label">الثنائي ب</span>أنس قاوة • عمران بازين</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي ب</span>
+            <div class="pair-member">أنس قاوة</div>
+            <div class="pair-member">عمران بازين</div>
+          </div>
         </div>
 
         <!-- Ep 5 -->
@@ -468,9 +467,17 @@
             <span class="ep-num">الحلقة الخامسة</span>
             <span class="ep-topic culture">ثقافة عامة</span>
           </div>
-          <div class="pair-box"><span class="pair-label">الثنائي أ</span>محمد الأمين عوف • نجيب عبد النور</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي أ</span>
+            <div class="pair-member">محمد الأمين عوف</div>
+            <div class="pair-member">نجيب عبد النور</div>
+          </div>
           <div class="vs-divider">VS</div>
-          <div class="pair-box"><span class="pair-label">الثنائي ب</span>بوزيد شريط • عبد الحكيم دبري</div>
+          <div class="pair-box">
+            <span class="pair-label">الثنائي ب</span>
+            <div class="pair-member">بوزيد شريط</div>
+            <div class="pair-member">عبد الحكيم دبري</div>
+          </div>
         </div>
       </div>
 
@@ -483,7 +490,7 @@
     <section class="section" id="segments">
       <div class="sec-head">
         <h2 class="sec-title">مقترحات الفقرات والتحديات للحلقات</h2>
-        <span class="pill">5 محاور</span>
+        <span class="pill">4 محاور</span>
       </div>
 
       <div class="grid-2">
@@ -493,7 +500,7 @@
           <ol>
             <li>أسئلة حول الغزوات (غزوة بدر الكبرى، غزوة أحد، غزوة الخندق).</li>
             <li>أسئلة في أسباب نزول الآيات.</li>
-            <li>تحدي <strong>«جواب بجواب»</strong> مع ثلاث أخطاء (ترتيب الصور).</li>
+            <li>تحدي <strong>«جواب بجواب»</strong> مع ثلاث أخطاء (ترتيب السور).</li>
             <li>تحدي <strong>«المزاد»</strong> (مثال: كم شخصية تقدر أن تذكر في 30 ثانية؟).</li>
             <li>أسئلة حول المتشابهات في القرآن الكريم.</li>
             <li>معاني الكلمات القرآنية.</li>
@@ -526,14 +533,32 @@
           </ol>
         </div>
 
-        <!-- Ramadan & BTS -->
+        <!-- Ramadan -->
         <div class="sub-card">
-          <h3>🌙 الفقرة الرمضانية + ختام الكواليس</h3>
+          <h3>🌙 اقتراح فقرة رمضانية</h3>
           <ul>
-            <li><strong>الفقرة الرمضانية:</strong> نفحات وفوائد وتذكيرات رمضانية وأسئلة خفيفة مثل: <em>لماذا سُمّي رمضان؟ ما ترتيب الأشهر الهجرية؟ ما هو أول رمضان صامه المسلمون؟</em></li>
-            <li><strong>فقرة ختام كل حلقة (الكواليس):</strong> عرض كواليس تلك الحلقة في نهايتها، مع أسئلة عفوية ومتنوعة للمشاركين (مثال: <em>لماذا انضممت إلى هذه التجربة؟</em>).</li>
+            <li>نفحات رمضانية، فوائد وتذكيرات خفيفة.</li>
+            <li>أسئلة رمضانية متنوعة، مثل:
+              <br>• لماذا سُمّي رمضان بهذا الاسم؟
+              <br>• ما هو ترتيب الأشهر الهجرية؟
+              <br>• ما هو أول رمضان صامه المسلمون؟
+            </li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- 3B. BTS CLOSING SECTION -->
+    <section class="section" id="bts">
+      <div class="sec-head">
+        <h2 class="sec-title">اقتراح فقرة الكواليس (ختام كل حلقة)</h2>
+        <span class="pill">BTS</span>
+      </div>
+      <div class="sub-card">
+        <ul>
+          <li>عرض <strong>كواليس تلك الحلقة</strong> في نهايتها لإضفاء طابع عفوي وتفاعلي على البث.</li>
+          <li>طرح أسئلة متنوعة وخفيفة للمشاركين في الكواليس (مثال: <em>لماذا انضممت إلى هذه التجربة؟</em>).</li>
+        </ul>
       </div>
     </section>
 
