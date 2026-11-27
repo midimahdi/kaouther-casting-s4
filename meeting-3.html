@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملخص الاجتماع الثالث — كوثر المعرفة (الموسم الرابع)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4e0f18;
+      --primary-dark: #33090f;
+      --primary-light: #6d1b26;
+      --accent: #c5952b;
+      --accent-light: #e4ba57;
+      --accent-soft: #f9f3e3;
+      --bg: #f7f3ec;
+      --card: #ffffff;
+      --text: #1c0d10;
+      --muted: #614d4f;
+      --border: #e4dacd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 20% 20%, #6d1b26 0%, #3d0b12 60%, #26060b 100%);
+      color: #fff;
+      padding: 36px 20px 30px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(228,186,87,0.5);
+      color: var(--accent-light);
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(24px, 5vw, 36px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      color: #f1e6d8;
+      font-size: 15px;
+      max-width: 640px;
+      margin: 0 auto 18px;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-gold { background: var(--accent); color: #1c0d10; }
+    .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+
+    /* Sticky Quick Nav */
+    .quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      justify-content: center;
+      scrollbar-width: none;
+    }
+    .quick-nav::-webkit-scrollbar { display: none; }
+    .quick-nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .quick-nav a:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Section */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      box-shadow: 0 3px 14px rgba(78,15,24,0.04);
+      scroll-margin-top: 64px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .sec-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-title::before {
+      content: '';
+      width: 5px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .pill {
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid rgba(197,149,43,0.4);
+    }
+
+    /* Attendance chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 5px 13px;
+      border-radius: 8px;
+    }
+
+    /* Episodes Grid */
+    .ep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .ep-card {
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fffdfa;
+    }
+    .ep-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .ep-num {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .ep-topic {
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+    }
+    .ep-topic.tech { background: #0f766e; }
+    .ep-topic.culture { background: var(--accent); color: #1c0d10; }
+    .pair-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .pair-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .vs-divider {
+      text-align: center;
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 5px 0;
+    }
+
+    /* Sub-cards grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .sub-card {
+      background: #fffdfa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .sub-card h3 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .sub-card ul, .sub-card ol {
+      padding-right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .sub-card li strong { color: var(--primary); }
+
+    /* Highlight Banner */
+    .note-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(197,149,43,0.45);
+      border-right: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #4a3408;
+      margin-top: 12px;
+    }
+
+    /* Timeline for Dec 11 */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #fffdfa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .step-time {
+      background: var(--primary);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      min-width: 96px;
+      text-align: center;
+    }
+    .step-time.gold { background: var(--accent); color: #1c0d10; }
+    .step-body h4 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .step-body p { font-size: 13.5px; color: var(--muted); }
+
+    .prize-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .prize-banner h3 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent-light);
+    }
+    .prize-banner p { font-size: 15px; color: #fff; font-weight: 700; }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">نادي الكوثر — عشيرة آت بالحاج</div>
+    <h1>ملخص الاجتماع الثالث :: كوثر المعرفة 4 ::</h1>
+    <p>الجمعة 27 نوفمبر 2026 • توزيع الحلقات المستقلة، مقترحات الفقرات والتحديات، وخطة اليوم التكويني (11 ديسمبر)</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="https://docs.google.com/spreadsheets/d/10NvACEITAHWWrYs7BtU4I_Ah2CNW309bGFX5BXX_WhI/edit?pli=1&gid=930476087#gid=930476087" target="_blank">📊 جدول بيانات المشاركين (Google Sheets)</a>
+      <a class="btn btn-outline" href="https://midimahdi.github.io/kaouther-casting-s4/" target="_blank">📋 تقرير الكاستينغ</a>
+    </div>
+  </header>
+
+  <!-- STICKY NAV -->
+  <nav class="quick-nav">
+    <a href="#attendance">الحضور</a>
+    <a href="#episodes">الحلقات الـ 5 (2v2)</a>
+    <a href="#segments">الفقرات والتحديات</a>
+    <a href="#breaks">الفواصل والهوية</a>
+    <a href="#training">اليوم التكويني (11 ديسمبر)</a>
+    <a href="#prizes">الجوائز</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- 1. ATTENDANCE -->
+    <section class="section" id="attendance">
+      <div class="sec-head">
+        <h2 class="sec-title">الحضور وبداية اللقاء</h2>
+        <span class="pill">7 أعضاء</span>
+      </div>
+      <div class="chips" style="margin-bottom: 12px;">
+        <span class="chip">محمد بن عشار</span>
+        <span class="chip">رستم عمي سعيد</span>
+        <span class="chip">مهدي باجلمان</span>
+        <span class="chip">محمد أمير باجلمان</span>
+        <span class="chip">كمال عبد النور</span>
+        <span class="chip">جابر بازين</span>
+        <span class="chip">جبير قمقمار</span>
+      </div>
+      <p style="font-size: 14px; color: var(--muted);">استُهل اللقاء بعرض أهم النقاط المطلوب معالجتها من خلال المحتوى والتواريخ الحاسمة للموسم الرابع.</p>
+    </section>
+
+    <!-- 2. EPISODES & 2v2 PAIRINGS -->
+    <section class="section" id="episodes">
+      <div class="sec-head">
+        <h2 class="sec-title">تقسيم الحلقات المستقلة والثنائيات (2 ضد 2)</h2>
+        <span class="pill">5 حلقات • 20 متسابقاً</span>
+      </div>
+
+      <div class="ep-grid">
+        <!-- Ep 1 -->
+        <div class="ep-card">
+          <div class="ep-top">
+            <span class="ep-num">الحلقة الأولى</span>
+            <span class="ep-topic">علوم القرآن</span>
+          </div>
+          <div class="pair-box"><span class="pair-label">الثنائي أ</span>ياسين بن عبد الرحمن باجلمان • عبد الحميد بن عيسى مصباح</div>
+          <div class="vs-divider">VS</div>
+          <div class="pair-box"><span class="pair-label">الثنائي ب</span>عاصم حواش • محمد أطفيش العلواني</div>
+        </div>
+
+        <!-- Ep 2 -->
+        <div class="ep-card">
+          <div class="ep-top">
+            <span class="ep-num">الحلقة الثانية</span>
+            <span class="ep-topic">علوم القرآن</span>
+          </div>
+          <div class="pair-box"><span class="pair-label">الثنائي أ</span>حمودة عمي سعيد • طارق بن عبد الوهاب بن زكري</div>
+          <div class="vs-divider">VS</div>
+          <div class="pair-box"><span class="pair-label">الثنائي ب</span>عبد الحميد بن يحيى سيوسيو • إبراهيم الخليل الحاج سعيد</div>
+        </div>
+
+        <!-- Ep 3 -->
+        <div class="ep-card">
+          <div class="ep-top">
+            <span class="ep-num">الحلقة الثالثة</span>
+            <span class="ep-topic tech">تكنولوجيا وبرمجيات</span>
+          </div>
+          <div class="pair-box"><span class="pair-label">الثنائي أ</span>عبد الرؤوف بن عبد الحق عاشور • الناصر رداح</div>
+          <div class="vs-divider">VS</div>
+          <div class="pair-box"><span class="pair-label">الثنائي ب</span>حمد ياسين بوصوفة • عبد الحميد بن سليمان فخار</div>
+        </div>
+
+        <!-- Ep 4 -->
+        <div class="ep-card">
+          <div class="ep-top">
+            <span class="ep-num">الحلقة الرابعة</span>
+            <span class="ep-topic culture">ثقافة عامة</span>
+          </div>
+          <div class="pair-box"><span class="pair-label">الثنائي أ</span>محمد قصبي • أنس قصبي</div>
+          <div class="vs-divider">VS</div>
+          <div class="pair-box"><span class="pair-label">الثنائي ب</span>أنس قاوة • عمران بازين</div>
+        </div>
+
+        <!-- Ep 5 -->
+        <div class="ep-card">
+          <div class="ep-top">
+            <span class="ep-num">الحلقة الخامسة</span>
+            <span class="ep-topic culture">ثقافة عامة</span>
+          </div>
+          <div class="pair-box"><span class="pair-label">الثنائي أ</span>محمد الأمين عوف • نجيب عبد النور</div>
+          <div class="vs-divider">VS</div>
+          <div class="pair-box"><span class="pair-label">الثنائي ب</span>بوزيد شريط • عبد الحكيم دبري</div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>ملاحظة:</strong> تم اعتماد <strong>5 حلقات مستقلة</strong> حالياً وفق عدد المتسابقين المتوفرين (20 متسابقاً)، والتقسيم الداخلي للثنائيات مبدئي وقابل للتعديل قبل اليوم التكويني.
+      </div>
+    </section>
+
+    <!-- 3. SEGMENTS & CHALLENGES -->
+    <section class="section" id="segments">
+      <div class="sec-head">
+        <h2 class="sec-title">مقترحات الفقرات والتحديات للحلقات</h2>
+        <span class="pill">5 محاور</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Quran & Sirah -->
+        <div class="sub-card">
+          <h3>📖 السيرة النبوية وعلوم القرآن (والتاريخ)</h3>
+          <ol>
+            <li>أسئلة حول الغزوات (غزوة بدر الكبرى، غزوة أحد، غزوة الخندق).</li>
+            <li>أسئلة في أسباب نزول الآيات.</li>
+            <li>تحدي <strong>«جواب بجواب»</strong> مع ثلاث أخطاء (ترتيب الصور).</li>
+            <li>تحدي <strong>«المزاد»</strong> (مثال: كم شخصية تقدر أن تذكر في 30 ثانية؟).</li>
+            <li>أسئلة حول المتشابهات في القرآن الكريم.</li>
+            <li>معاني الكلمات القرآنية.</li>
+            <li>أسئلة حول السنن.</li>
+            <li>أسئلة حول الخلافة الإسلامية في شمال أفريقيا.</li>
+            <li>عرض مقطع من قصيدة أو أنشودة محلية والسؤال عن المغزى من البيت.</li>
+          </ol>
+        </div>
+
+        <!-- Tech -->
+        <div class="sub-card">
+          <h3>💻 مجال التكنولوجيا والبرمجيات</h3>
+          <ol>
+            <li><strong>كيف تعمل الأشياء؟</strong> (مثال: شاشات LED، خوارزميات السوشل ميديا).</li>
+            <li><strong>شخصيات رائدة</strong> في وادي السيليكون.</li>
+            <li><strong>شرح مصطلحات تقنية</strong> (الأتمتة، لغة الآلة...).</li>
+            <li><strong>تحديات تطبيقية عملية:</strong> تركيب الوحدة المركزية في وقت وجيز، والكتابة السريعة.</li>
+          </ol>
+        </div>
+
+        <!-- Logic -->
+        <div class="sub-card">
+          <h3>🧠 الأسئلة والتحديات المنطقية واللغوية</h3>
+          <ol>
+            <li>التحويل من كلمة إلى كلمة عبر تبديل حرف واحد في كل مرة (مثال: من «علم» إلى «سفر»).</li>
+            <li>تشكيل أكبر عدد من الكلمات انطلاقاً من أحرف محددة.</li>
+            <li>ترتيب كلمات مبعثرة لتشكيل بيت شعر أو قصيدة.</li>
+            <li>استخراج مثل أو جملة شهيرة من خلال الرموز التعبيرية (الإيموجي).</li>
+            <li>عرض صور متتابعة لشخصيات أو أشياء، والتحدي تسمية أكبر عدد ممكن منها.</li>
+          </ol>
+        </div>
+
+        <!-- Ramadan & BTS -->
+        <div class="sub-card">
+          <h3>🌙 الفقرة الرمضانية + ختام الكواليس</h3>
+          <ul>
+            <li><strong>الفقرة الرمضانية:</strong> نفحات وفوائد وتذكيرات رمضانية وأسئلة خفيفة مثل: <em>لماذا سُمّي رمضان؟ ما ترتيب الأشهر الهجرية؟ ما هو أول رمضان صامه المسلمون؟</em></li>
+            <li><strong>فقرة ختام كل حلقة (الكواليس):</strong> عرض كواليس تلك الحلقة في نهايتها، مع أسئلة عفوية ومتنوعة للمشاركين (مثال: <em>لماذا انضممت إلى هذه التجربة؟</em>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HERITAGE BREAKS & IDENTITY -->
+    <section class="section" id="breaks">
+      <div class="sec-head">
+        <h2 class="sec-title">الفواصل التراثية ومحور الهوية المزابية</h2>
+        <span class="pill">تسجيل منفصل</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="sub-card">
+          <h3>🎥 المشاركون المقترحون لبناء الفواصل</h3>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">مهمة مستقلة تُسجّل معهم بشكل منفصل وتُعرض خلال جميع الحلقات:</p>
+          <ul>
+            <li>طارق بن عبد الوهاب بن زكري</li>
+            <li>عبد الحميد بن يحيى سيوسيو</li>
+            <li>حمودة عمي سعيد</li>
+            <li>عبد الحميد بن سليمان فخار</li>
+            <li>إبراهيم الخليل الحاج سعيد</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>📚 المرجع المقترح والشخصيات المستضافة</h3>
+          <ul>
+            <li><strong>حقيبة مراجعة الهوية:</strong> اقتراح اعتماد برنامج <strong>«إضاءات»</strong> من إنتاج <strong>مؤسسة الضياء</strong> كمرجع للتحضير.</li>
+            <li><strong>محور الفواصل:</strong> سؤال المشاركين حول كيفية استقائهم للهوية المزابية، مع إمكانية استضافة شخصيات لإعطاء بسطة وحث الشباب على الاهتمام بهذا الجانب:
+              <br><strong>الأستاذ عبد الوهاب فخار • إبراهيم فخار • محمد إمناسن • محمد سوفغالم</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TRAINING DAY (DEC 11) -->
+    <section class="section" id="training">
+      <div class="sec-head">
+        <h2 class="sec-title">خطة اليوم التكويني للمشاركين</h2>
+        <span class="pill">الجمعة 11 ديسمبر 2026 • دار عشيرة آل بلحاج</span>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-time gold">08:30 – 09:00</div>
+          <div class="step-body">
+            <h4>الاستقبال والاستقرار</h4>
+            <p>استقبال المتسابقين العشرين في دار عشيرة آل بلحاج وتهيئة الأجواء.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-time">الجلسة الأولى</div>
+          <div class="step-body">
+            <h4>توزيع الثنائيات وكشف تفاصيل المسابقة</h4>
+            <p>توزيع الثنائيات (2 ضد 2)، عرض جدول المواجهات، كشف طبيعة الأسئلة والتحديات، وتوجيهات حول كيفية التفاعل داخل الحلقة.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-time gold">ورشتان بالتوازي</div>
+          <div class="step-body">
+            <h4>محاكاة المسابقة (الورشة 1: التحديات • الورشة 2: الأسئلة)</h4>
+            <p>تصوير بسيط وعملي للتدريبات (لا يُشترط إنتاج مصقول) ثم عرضه مباشرة على المتسابقين لمناقشة الأخطاء وتصحيحها، متبوعاً بـ <strong>إعادة المحاكاة</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-time">الظهر – المغرب</div>
+          <div class="step-body">
+            <h4>صلاة الجمعة، الغداء الجماعي، والاستكمال حتى المغرب</h4>
+            <p>أداء صلاة الجمعة والغداء الجماعي، ثم استكمال الجولات والتدريبات والانصراف عند صلاة المغرب.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>احتياجات الفريق لليوم التكويني:</strong> منشطون • مصورون • مساعدون • مسؤول يتكفل بالغذاء والضيافة.
+      </div>
+    </section>
+
+    <!-- 6. PRIZES -->
+    <section id="prizes" style="scroll-margin-top: 64px;">
+      <div class="prize-banner">
+        <div>
+          <h3>🏆 الجوائز المعتمدة للموسم الرابع</h3>
+          <p>أوسمة تكريمية + قسائم مالية</p>
+        </div>
+        <span class="pill" style="background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3);">معتمد في اجتماع 27 نوفمبر</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    نادي الكوثر — عشيرة آت بالحاج • برنامج كوثر المعرفة (الموسم الرابع — رمضان 1448 / 2027)
+  </footer>
+
+</body>
+</html>
